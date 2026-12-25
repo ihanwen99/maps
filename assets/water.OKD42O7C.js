@@ -1,0 +1,33 @@
+import{a as V,b as $,c as J}from"./chunk.44OOAH7J.js";var oe=40075016686e-3,ae=`#version 300 es
+precision highp float;
+uniform mat4 u_matrix;
+layout(location=0) in vec2 a_m;
+out vec2 v_m;
+void main() { v_m = a_m; gl_Position = u_matrix * vec4(a_m, 0.0, 1.0); }`,ne=`#version 300 es
+precision highp float;
+in vec2 v_m;
+uniform vec3 u_cam; uniform float u_time;
+out vec4 o;
+${$}
+float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(i + vec2(1., 0.)), f.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), f.x), f.y); }
+vec2 slope(vec2 p) { float e = .3, h = noise(p); return vec2(noise(p + vec2(e, 0.)) - h, noise(p + vec2(0., e)) - h) / e; }
+void main() {
+  vec3 P = vec3(v_m, 0.), Vd = normalize(u_cam - P);
+  float d = length(u_cam - P);
+  // 两层波：大的慢、小的快，方向不同。远了波比像素还小，按像素大小把它抹平，不闪。
+  vec2 p1 = v_m / 42. + vec2(u_time * .30, u_time * .19), p2 = v_m / 11. + vec2(-u_time * .55, u_time * .34);
+  float px = max(fwidth(v_m.x), fwidth(v_m.y));
+  float a1 = .55 * (1. - smoothstep(8., 60., px)), a2 = .40 * (1. - smoothstep(2., 16., px));
+  vec2 s = slope(p1) * a1 + slope(p2) * a2;
+  vec3 N = normalize(vec3(-s * .15, 1.));
+  vec3 R = reflect(-Vd, N); R.z = abs(R.z);
+  float fres = .03 + .97 * pow(1. - max(dot(N, Vd), 0.), 5.);
+  vec3 deep = u_night > .5 ? vec3(.02, .05, .09) : vec3(.20, .33, .42);
+  vec3 col = mix(deep, cmSky(R), clamp(fres * 1.05 + .16, 0., 1.));
+  // 碎光：太阳反射方向附近，一粒粒的亮点。再加一片柔和的亮带。
+  float sun = max(dot(R, u_sun), 0.);
+  col += u_sunCol * (pow(sun, 260.) * 5. * (a1 + a2) + pow(sun, 22.) * .22) * (u_night > .5 ? 0. : 1.);
+  col = cmFog(col, d);
+  o = vec4(cmTone(col), 1.);
+}`;function ie(r,n,R){let v=(i,m)=>{let f=r.createShader(i);if(r.shaderSource(f,m),r.compileShader(f),!r.getShaderParameter(f,r.COMPILE_STATUS))throw new Error("水面的着色器编译不过："+r.getShaderInfoLog(f));return f},a=r.createProgram();if(r.attachShader(a,v(r.VERTEX_SHADER,n)),r.attachShader(a,v(r.FRAGMENT_SHADER,R)),r.linkProgram(a),!r.getProgramParameter(a,r.LINK_STATUS))throw new Error("水面的着色器链接不过："+r.getProgramInfoLog(a));let p={},l=r.getProgramParameter(a,r.ACTIVE_UNIFORMS);for(let i=0;i<l;i++){let m=r.getActiveUniform(a,i);p[m.name]=r.getUniformLocation(a,m.name)}return{p:a,u:p}}function se(r){let{map:n}=r,[R,v,a,p]=r.bounds,l=.6,i=c=>(c+180)/360,m=c=>{let h=c*Math.PI/180;return(1-Math.log(Math.tan(h)+1/Math.cos(h))/Math.PI)/2},f=(v+p)/2,u=oe*Math.cos(f*Math.PI/180),g=i((R+a)/2),P=m(f),I=(i(R-l)-g)*u,U=(i(a+l)-g)*u,N=(m(p+l)-P)*u,k=(m(v-l)-P)*u,e=null,d=null,_=null,b=null,D=V(r.city,{night:!!r.night}),B=!1,O=0,q=0,z=0,C=1,E={},G=()=>{z=performance.now()+1e3};n.on("move",G);let x=new Float32Array(16),H={id:r.id||"cm-water",type:"custom",renderingMode:"2d",onAdd(c,h){e=h,d=ie(e,ae,ne),_=e.createVertexArray(),e.bindVertexArray(_),b=e.createBuffer(),e.bindBuffer(e.ARRAY_BUFFER,b),e.bufferData(e.ARRAY_BUFFER,new Float32Array([I,N,U,N,I,k,U,k]),e.STATIC_DRAW),e.enableVertexAttribArray(0),e.vertexAttribPointer(0,2,e.FLOAT,!1,0,0),e.bindVertexArray(null),e.bindBuffer(e.ARRAY_BUFFER,null)},onRemove(){B=!0,n.off("move",G),_&&(e.deleteVertexArray(_),e.deleteBuffer(b))},render(c,h){if(B||!d)return;let L=performance.now(),W=L<z&&C>0;W&&(O+=Math.min(.05,(L-(q||L))/1e3)),q=L;let o=h.modelViewProjectionMatrix,s=512*2**n.getZoom(),Y=s/u;for(let t=0;t<4;t++)x[t]=o[t]*Y,x[4+t]=o[4+t]*Y,x[8+t]=o[8+t],x[12+t]=o[t]*s*g+o[4+t]*s*P+o[12+t];let Q=[[o[0]*s,o[4]*s,o[8]],[o[1]*s,o[5]*s,o[9]],[o[3]*s,o[7]*s,o[11]]],ee=[-o[12],-o[13],-o[15]],j=t=>t[0][0]*(t[1][1]*t[2][2]-t[1][2]*t[2][1])-t[0][1]*(t[1][0]*t[2][2]-t[1][2]*t[2][0])+t[0][2]*(t[1][0]*t[2][1]-t[1][1]*t[2][0]),te=j(Q)||1,A=[0,1,2].map(t=>j(Q.map((S,re)=>{let Z=S.slice();return Z[t]=ee[re],Z}))/te),w=n.getLayersOrder?n.getLayersOrder():[],K=w.indexOf(H.id),T=1/65536,X=e.getParameter(e.DEPTH_RANGE)[0],M=(1-X)/((K+1)*T),y=Math.round(M);if(K<0||y<1||Math.abs(M-y)>.02){E.skip=[X,M];return}E.skip=null,E.NS=y;let F=[];for(let t of r.fills||[]){let S=w.indexOf(t);S>=0&&n.getLayoutProperty(t,"visibility")!=="none"&&F.push(1-((1+S)*y+1)*T)}if(r.background){let t=w.indexOf("bg");t>=0&&F.push(1-(1+t)*y*T)}e.useProgram(d.p),e.disable(e.BLEND),e.disable(e.CULL_FACE),e.enable(e.DEPTH_TEST),e.depthMask(!1),e.depthFunc(e.EQUAL),e.uniformMatrix4fv(d.u.u_matrix,!1,x),e.uniform3f(d.u.u_cam,(A[0]-g)*u,(A[1]-P)*u,A[2]),e.uniform1f(d.u.u_time,O),J(e,d.u,D,A[2]),e.bindVertexArray(_);for(let t of F)e.depthRange(t,t),e.drawArrays(e.TRIANGLE_STRIP,0,4);e.bindVertexArray(null),e.depthFunc(e.LEQUAL),W&&n.triggerRepaint()}};return{layer:H,state:E,setNight(c){D=V(r.city,{night:c}),n.triggerRepaint()},setDetail(c){C=c}}}export{se as createWater};
