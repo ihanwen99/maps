@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>地图 · 纽约 · 湾区 · 北美雪山</title>
+<meta name="description" content="用公开数据做的真实比例 3D 交互地图：纽约、旧金山湾区、北美雪山。">
+<meta name="theme-color" content="#f1eee8">
+<meta name="color-scheme" content="light dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="地图">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="modulepreload" href="assets/chunk.TDY5TSEB.js">
+<link rel="modulepreload" href="assets/engine.AE257BN4.js">
+<link rel="modulepreload" href="assets/chunk.URHSX2ZW.js">
+<style>:root{--bg: #f1eee8;--panel: rgba(255,255,255,.88);--panel-solid: #ffffff;--ink: #1f2328;--soft: #646b75;--line: rgba(0,0,0,.1);--accent: #e8590c;--accent-ink: #ffffff;--chip: rgba(255,255,255,.92);--shadow: 0 2px 10px rgba(0,0,0,.16);--st: env(safe-area-inset-top, 0px);--sb: env(safe-area-inset-bottom, 0px);--sl: env(safe-area-inset-left, 0px);--sr: env(safe-area-inset-right, 0px)}@media(prefers-color-scheme:dark){:root{--bg: #1b1e23;--panel: rgba(32,35,41,.88);--panel-solid: #202329;--ink: #eef1f5;--soft: #a0a8b3;--line: rgba(255,255,255,.14);--chip: rgba(38,42,49,.92);--shadow: 0 2px 12px rgba(0,0,0,.5)}}:root[data-theme=dark]{--bg: #15181c;--panel: rgba(32,35,41,.88);--panel-solid: #202329;--ink: #eef1f5;--soft: #a0a8b3;--line: rgba(255,255,255,.14);--chip: rgba(38,42,49,.92);--shadow: 0 2px 12px rgba(0,0,0,.5)}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);overscroll-behavior:none;font:15px/1.4 system-ui,-apple-system,PingFang SC,Helvetica Neue,Noto Sans CJK SC,sans-serif;-webkit-text-size-adjust:100%}button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}[hidden]{display:none!important}#map,#preview,#placeholder{position:fixed;inset:0;width:100%;height:100%}#preview{object-fit:cover;filter:blur(6px);transform:scale(1.04);transition:opacity .5s;pointer-events:none}#preview.out{opacity:0}#placeholder{display:grid;place-content:center;justify-items:center;text-align:center;padding:32px;gap:10px;background:var(--bg);z-index:1}#placeholder h2{margin:0;font-size:20px}#placeholder p{margin:0;color:var(--soft);max-width:28em}.maplibregl-map{overflow:hidden}.maplibregl-canvas-container,.maplibregl-canvas{position:absolute;left:0;top:0}.maplibregl-canvas{outline:none}.maplibregl-canvas-container.maplibregl-interactive{cursor:grab;user-select:none;-webkit-user-select:none}.maplibregl-canvas-container.maplibregl-interactive:active{cursor:grabbing}.maplibregl-canvas-container.maplibregl-touch-zoom-rotate,.maplibregl-canvas-container.maplibregl-touch-zoom-rotate .maplibregl-canvas{touch-action:none}.maplibregl-control-container{display:none}.pill,.round{background:var(--panel);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:var(--shadow)}.pill{height:44px;padding:0 16px;border-radius:22px;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:16px;max-width:62vw}.pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.round{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;flex:none}.round.small{width:34px;height:34px;box-shadow:none;background:var(--line);font-size:14px;-webkit-backdrop-filter:none;backdrop-filter:none}.round b{font-size:13px;letter-spacing:.02em}.round[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#top{position:fixed;z-index:3;top:calc(var(--st) + 10px);left:calc(var(--sl) + 12px);right:calc(var(--sr) + 12px);display:flex;gap:10px;align-items:center;pointer-events:none}#top>*{pointer-events:auto}#top .grow{flex:1;pointer-events:none}#side{position:fixed;z-index:3;right:calc(var(--sr) + 12px);top:calc(var(--st) + 66px);display:grid;gap:10px}#bottom{position:fixed;z-index:3;left:0;right:0;bottom:0;padding-bottom:calc(var(--sb) + 8px);pointer-events:none;background:linear-gradient(to top,color-mix(in srgb,var(--bg) 85%,transparent) 0,color-mix(in srgb,var(--bg) 62%,transparent) 60%,transparent 100%)}#bottom>*{pointer-events:auto}#meta{display:flex;justify-content:space-between;align-items:flex-end;padding:20px calc(var(--sr) + 12px) 4px calc(var(--sl) + 12px);pointer-events:none;gap:12px}#scale{display:flex;align-items:center;gap:6px;font-size:11px;white-space:nowrap;flex:none;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}#scale-bar{display:block;height:5px;border:1.5px solid var(--ink);border-top:0;width:60px}#attr-btn{pointer-events:auto;font-size:11px;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg);max-width:64vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:8px 0 2px 10px;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:2px}.chips{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:4px calc(var(--sr) + 12px) 4px calc(var(--sl) + 12px);scroll-padding:0 56px;-webkit-overflow-scrolling:touch;min-height:48px;align-items:center}.chips::-webkit-scrollbar{display:none}.chip{flex:none;height:40px;padding:0 15px;border-radius:20px;background:var(--chip);box-shadow:0 1px 4px #00000024;font-size:15px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line)}.chip small{color:var(--soft);font-size:11px}.chip[aria-current=true]{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}.chip[aria-current=true] small{color:inherit;opacity:.85}#regions .chip{font-weight:600}#locs .chip{height:38px;font-size:14px}.chips .hint{color:var(--soft);font-size:13px;padding:0 4px;white-space:nowrap;text-shadow:0 0 3px var(--bg)}#toast{position:fixed;z-index:8;left:50%;transform:translate(-50%);top:calc(var(--st) + 66px);width:max-content;max-width:min(86vw,420px);padding:10px 16px;border-radius:14px;background:#14161aeb;color:#fff;font-size:14px;text-align:center;box-shadow:var(--shadow)}#sheet{position:fixed;z-index:5;left:calc(var(--sl) + 8px);right:calc(var(--sr) + 8px);bottom:calc(var(--bh, 110px) + 6px);max-height:min(56vh,calc(100vh - var(--bh, 110px) - var(--st) - 76px));display:flex;flex-direction:column;background:var(--panel-solid);border-radius:18px;box-shadow:0 4px 24px #00000042;padding:0 16px 10px;animation:up .22s ease-out}@keyframes up{0%{transform:translateY(24px);opacity:0}}#sheet-head{display:flex;align-items:flex-start;gap:12px;padding:14px 0 8px}#sheet-title{flex:1;margin:0;font-size:18px;line-height:1.3;overflow-wrap:anywhere}#sheet-body{overflow-y:auto;overscroll-behavior:contain;padding-bottom:6px}.sub{color:var(--soft);font-size:13px;margin:-4px 0 10px}dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0 0 12px;font-size:14.5px}dl.facts dt{color:var(--soft)}dl.facts dd{margin:0;overflow-wrap:anywhere}.row{display:flex;align-items:center;gap:12px;min-height:50px;border-top:1px solid var(--line);width:100%;text-align:left;padding:6px 0}.row:first-child{border-top:0}.row .grow{flex:1;min-width:0}.row .grow small{display:block;color:var(--soft);font-size:12.5px}.row .now{font-size:12px;color:var(--accent);flex:none}.row:disabled{opacity:.5;cursor:default}.switch{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;flex:none;margin:0;cursor:pointer;transition:background .15s}.switch:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0000004d;transition:transform .15s}.switch:checked{background:var(--accent)}.switch:checked:after{transform:translate(18px)}.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--soft);padding:0 0 8px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 6px}.btn{height:42px;padding:0 16px;border-radius:21px;background:var(--line);font-size:14.5px;display:inline-flex;align-items:center;text-decoration:none;color:inherit}.btn.primary{background:var(--accent);color:var(--accent-ink);font-weight:600}.credit{border-top:1px solid var(--line);padding:10px 0;font-size:13.5px}.credit:first-of-type{border-top:0}.credit b{font-size:14.5px}.credit p{margin:2px 0 0;color:var(--soft)}a{color:inherit;text-decoration:underline;text-decoration-color:var(--soft);text-underline-offset:2px}h3.sec{font-size:12.5px;color:var(--soft);font-weight:600;margin:14px 0 2px;letter-spacing:.04em}#search{position:fixed;z-index:7;inset:0;background:var(--panel-solid);display:flex;flex-direction:column;padding:calc(var(--st) + 10px) calc(var(--sr) + 12px) 0 calc(var(--sl) + 12px)}#search-bar{display:flex;gap:10px;align-items:center}#search-input{flex:1;min-width:0;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--bg);padding:0 16px;font-size:16px}#search-close{box-shadow:none;background:none;padding:0 6px;font-weight:500;-webkit-backdrop-filter:none;backdrop-filter:none}#search-results{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:8px 0 calc(var(--sb) + 16px)}.hit{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:9px 4px;border-bottom:1px solid var(--line);min-height:50px}.hit .grow{flex:1;min-width:0}.hit b{font-weight:500;overflow-wrap:anywhere}.hit small{color:var(--soft);display:block;font-size:12.5px}.hit .tag{flex:none;font-size:11.5px;color:var(--soft);border:1px solid var(--line);border-radius:9px;padding:1px 7px}.empty{color:var(--soft);padding:28px 8px;text-align:center}@media(min-width:760px){#sheet{left:calc(var(--sl) + 12px);right:auto;width:380px}#search{inset:auto;top:calc(var(--st) + 10px);right:calc(var(--sr) + 12px);width:400px;max-height:76vh;border-radius:18px;box-shadow:var(--shadow);padding:12px}#search-results{padding-bottom:4px}}@media(max-height:430px)and (orientation:landscape){#side{grid-auto-flow:column}#meta{padding-top:6px}.chips{min-height:42px}.chip{height:34px}#locs .chip{height:32px}#sheet{left:calc(var(--sl) + 12px);right:auto;width:min(360px,52vw);max-height:calc(100vh - var(--bh, 90px) - var(--st) - 16px);z-index:6}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}progress{accent-color:var(--accent);height:8px;margin:6px 0 8px}.row .btn{height:36px;flex:none}#sheet-body>p{margin:0 0 8px}</style>
+</head>
+<body>
+<div id="map" role="application" aria-label="地图"></div>
+<img id="preview" alt="" hidden>
+<div id="placeholder" hidden></div>
+
+<header id="top">
+  <button id="city-btn" class="pill" aria-haspopup="dialog" aria-label="切换地图">
+    <span id="city-name">地图</span>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <span class="grow"></span>
+  <button id="search-btn" class="round" aria-label="搜索">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <button id="layers-btn" class="round" aria-label="图层和出处">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l7.5 4L10 11 2.5 7z M2.5 10.5L10 14.5l7.5-4 M2.5 14L10 18l7.5-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>
+  </button>
+</header>
+
+<div id="side">
+  <button id="compass-btn" class="round" aria-label="转回正北">
+    <svg id="compass-icon" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2.5l3.2 8.5H7.8z" fill="#e5383b"/><path d="M11 19.5l-3.2-8.5h6.4z" fill="currentColor" opacity=".45"/></svg>
+  </button>
+  <button id="tilt-btn" class="round" aria-label="切换俯视和 3D" aria-pressed="false"><b>3D</b></button>
+  <button id="locate-btn" class="round" aria-label="我的位置">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10" cy="10" r="2" fill="currentColor"/><path d="M10 1.5v3M10 15.5v3M1.5 10h3M15.5 10h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<footer id="bottom">
+  <div id="meta">
+    <div id="scale" aria-hidden="true"><span id="scale-bar"></span><span id="scale-text"></span></div>
+    <button id="attr-btn">数据出处</button>
+  </div>
+  <nav id="regions" class="chips" aria-label="区域"></nav>
+  <nav id="locs" class="chips" aria-label="地点"></nav>
+</footer>
+
+<section id="sheet" role="dialog" aria-labelledby="sheet-title" hidden>
+  <div id="sheet-head"><h2 id="sheet-title"></h2><button id="sheet-close" class="round small" aria-label="关闭">✕</button></div>
+  <div id="sheet-body"></div>
+</section>
+
+<section id="search" role="dialog" aria-label="搜索" hidden>
+  <div id="search-bar">
+    <input id="search-input" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜地点、街道、车站" aria-label="搜索">
+    <button id="search-close" class="pill">取消</button>
+  </div>
+  <div id="search-results"></div>
+</section>
+
+<script type="application/json" id="cm-config">{"index":{"formatVersion":1,"default":"nyc","cities":[{"id":"nyc","name":{"zh":"纽约","en":"New York City"},"summary":{"zh":"曼哈顿的楼和真实高度、街道、水岸、公园、地铁"},"path":"nyc/city.json"}]},"build":"f3a33f9593","publicUrl":"https://ihanwen99.github.io/maps/","dev":false}</script>
+<script type="module" src="assets/boot.QBA55DMZ.js"></script>
+<noscript><p style="padding:24px">这个地图需要打开 JavaScript。</p></noscript>
+</body>
+</html>
