@@ -1,0 +1,26 @@
+import{a as L}from"./chunk.IEQDLCTB.js";import{b as T,c as w,d as B}from"./chunk.6JFJCYU4.js";var G=40075016686e-3,H=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 a_v; layout(location=1) in vec3 a_n; layout(location=2) in vec3 a_a; layout(location=3) in vec3 a_b; layout(location=4) in vec4 a_s; // a_s：宽、高、侧面朝哪（弧度）、颜色号
+uniform mat4 u_m; uniform vec3 u_cam; uniform float u_px;
+out vec3 v_p; out float v_k; flat out vec3 v_n; flat out int v_c;
+void main() {
+  vec3 d = a_b - a_a; float len = max(length(d), 1e-3); d /= len; vec3 S = vec3(cos(a_s.z), sin(a_s.z), 0.); S = normalize(S - d * dot(S, d)); vec3 T = cross(S, d); if (T.z < 0.) T = -T;
+  vec3 c = mix(a_a, a_b, a_v.x), n = d * a_n.x + S * a_n.y + T * a_n.z; float one = distance(c, u_cam) * u_px, thin = min(a_s.x, a_s.y), grow = max(thin, one * 1.25);
+  vec2 wh = vec2(max(a_s.x, one * 1.25), max(a_s.y, one * 1.25)); v_k = thin < 1. ? clamp(thin / grow * 1.5, .34, 1.) : 1.;
+  v_p = c + S * a_v.y * wh.x + T * a_v.z * wh.y; v_n = n; v_c = int(a_s.w + .5);
+  gl_Position = u_m * vec4(v_p, 1.);
+}`,O=`#version 300 es
+precision highp float;
+${w}
+uniform vec3 u_cam; uniform vec4 u_col[8]; in vec3 v_p; in float v_k; flat in vec3 v_n; flat in int v_c; out vec4 o;
+float h2(vec2 p) { p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+void main() {
+  vec4 c = u_col[v_c]; vec3 N = normalize(v_n), alb = c.rgb; float dist = distance(v_p, u_cam);
+  if (c.a > .5 && abs(N.z) < .5) { // 石头：一皮一皮的石块，错缝，每块深浅不同
+    float side = dot(v_p.xy, vec2(-N.y, N.x));
+    float row = floor(v_p.z / .75), x = side / 1.7 + mod(row, 2.) * .5; vec2 f = vec2(fract(x), fract(v_p.z / .75)); float w = fwidth(v_p.z / .75), near = 1. - smoothstep(.25, .9, w);
+    float joint = max(step(f.x, .05), step(f.y, .09)); alb *= 1. + (h2(vec2(floor(x), row)) - .5) * mix(.10, .26, near) - joint * .22 * near; alb *= mix(.90, 1.04, smoothstep(0., 60., v_p.z));
+  }
+  vec3 col = alb * (cmLight(N) + .02); col = mix(col, alb * u_ambHi, .12);
+  o = vec4(cmTone(cmFog(col, dist)), v_k);
+}`;function Q({map:b,city:S,url:P,id:k,night:F}){let z=T(S,{night:F}),m={beams:0,ready:!1},U=c=>(c+180)/360,D=c=>{let o=c*Math.PI/180;return(1-Math.log(Math.tan(o)+1/Math.cos(o))/Math.PI)/2},e=null,s=null,u=null,p=[],y=!1,g=1,R=null;async function I(){let c=await(await fetch(P)).json();if(!y){R=new Float32Array(32),c.colors.forEach((o,f)=>R.set([...o.slice(0,3).map((i,a)=>i*(F?(o[4]??1)*[1.3,1.08,.75][a]:1)),o[3]||0],f*4));for(let o of c.bridges){let f=o.beams.length/10,i=new Float32Array(f*10),a=o.fine??f;for(let l=0;l<f;l++){for(let n=0;n<8;n++)i[l*10+n]=o.beams[l*10+n]/100;i[l*10+8]=o.beams[l*10+8]*Math.PI/180,i[l*10+9]=o.beams[l*10+9]}let v=e.createBuffer();e.bindBuffer(e.ARRAY_BUFFER,v),e.bufferData(e.ARRAY_BUFFER,i,e.STATIC_DRAW),p.push({buf:v,n:f,fine:a,x:U(o.at[0]),y:D(o.at[1]),k:1/(G*Math.cos(o.at[1]*Math.PI/180)),far:o.far||3e4}),m.beams+=f}e.bindBuffer(e.ARRAY_BUFFER,null),m.ready=!0,b.triggerRepaint()}}return{layer:{id:k,type:"custom",renderingMode:"3d",onAdd(c,o){e=o,s=L(e,H,O);let f=[];for(let[i,a]of[[0,1],[0,-1],[1,1],[1,-1],[2,1],[2,-1]])for(let[v,l]of[[0,0],[1,0],[1,1],[0,0],[1,1],[0,1]]){let n=[0,0,0],d=[0,0,0];d[i]=a,n[i]=a>0?1:0,n[(i+1)%3]=v,n[(i+2)%3]=l,f.push(n[0],n[1]-.5,n[2]-.5,...d)}u={b:e.createBuffer(),v:e.createVertexArray()},e.bindBuffer(e.ARRAY_BUFFER,u.b),e.bufferData(e.ARRAY_BUFFER,new Float32Array(f),e.STATIC_DRAW),e.bindBuffer(e.ARRAY_BUFFER,null),I().catch(()=>{})},onRemove(){y=!0,p.forEach(c=>e.deleteBuffer(c.buf)),p=[],s&&e.deleteProgram(s.p),u&&(e.deleteBuffer(u.b),e.deleteVertexArray(u.v)),s=u=null},render(c,o){if(y||!m.ready)return;let f=o.modelViewProjectionMatrix,i=512*2**b.getZoom(),a=Array.from({length:16},(t,_)=>f[_]*(_<8?i:1)),v=b.getCanvas().height||1600,l=2*Math.tan((o.fov||.6435)/2)/v,n=new Float32Array(16),d=[[a[0],a[4],a[8]],[a[1],a[5],a[9]],[a[3],a[7],a[11]]],V=[-a[12],-a[13],-a[15]],E=t=>t[0][0]*(t[1][1]*t[2][2]-t[1][2]*t[2][1])-t[0][1]*(t[1][0]*t[2][2]-t[1][2]*t[2][0])+t[0][2]*(t[1][0]*t[2][1]-t[1][1]*t[2][0]),Y=E(d)||1,A=[0,1,2].map(t=>E(d.map((_,x)=>_.map((h,r)=>r===t?V[x]:h)))/Y);e.enable(e.DEPTH_TEST),e.depthFunc(e.LEQUAL),e.depthMask(!0),e.disable(e.BLEND),e.disable(e.STENCIL_TEST),e.disable(e.CULL_FACE),e.enable(e.SAMPLE_ALPHA_TO_COVERAGE),e.colorMask(!0,!0,!0,!1),e.useProgram(s.p),B(e,s.u,z,A[2]),e.uniform4fv(s.u.u_col,R),e.uniform1f(s.u.u_px,l),e.bindVertexArray(u.v),e.bindBuffer(e.ARRAY_BUFFER,u.b);for(let t of[0,1])e.enableVertexAttribArray(t),e.vertexAttribPointer(t,3,e.FLOAT,!1,24,t*12),e.vertexAttribDivisor(t,0);for(let t of p){let _=(A[0]-t.x)/t.k,x=(A[1]-t.y)/t.k,h=Math.hypot(_,x,A[2]);if(!(h>t.far)){for(let r=0;r<4;r++)n[r]=a[r]*t.k,n[4+r]=a[4+r]*t.k,n[8+r]=a[8+r],n[12+r]=a[r]*t.x+a[4+r]*t.y+a[12+r];e.uniformMatrix4fv(s.u.u_m,!1,n),e.uniform3f(s.u.u_cam,_,x,A[2]),e.bindBuffer(e.ARRAY_BUFFER,t.buf);for(let[r,C,N]of[[2,3,0],[3,3,12],[4,4,24]])e.enableVertexAttribArray(r),e.vertexAttribPointer(r,C,e.FLOAT,!1,40,N),e.vertexAttribDivisor(r,1);e.drawArraysInstanced(e.TRIANGLES,0,36,g&&h<5200?t.n:t.fine)}}e.disable(e.SAMPLE_ALPHA_TO_COVERAGE),e.colorMask(!0,!0,!0,!0),e.bindVertexArray(null),e.bindBuffer(e.ARRAY_BUFFER,null)}},state:m,setDetail(c){g=c,b.triggerRepaint()},busy:()=>!m.ready}}export{Q as createSolid};
